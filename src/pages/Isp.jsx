@@ -30,6 +30,8 @@ export const Isp = () => {
     const[username,set_username]=useState("");
     const[password,set_password]=useState("");
 
+    const [msg,set_msg]=useState("");
+
 
 
     // i want that whenever the first time the page reloads it fetch all the data
@@ -86,14 +88,13 @@ export const Isp = () => {
         e.preventDefault();
 
 
-        const isValid=!!(apn && sim && username && password);
+        const isValid=!!(apn && sim);
 
 
         if(!isValid){
             console.log("fill all the details")
             return;
         }
-
 
         try{
 
@@ -124,20 +125,24 @@ export const Isp = () => {
 
             if(response.status===400){
                 console.log("Apn not provided");
+                set_msg("Apn not provided")
                 return;
             }
             if(response.status===422){
                 console.log("Parameter format or value error");
+                set_msg("Parameter format or value error")
                 return;
             }
             if(response.status===500){
                 console.log("Failed to save ISP configuration");
+                set_msg("Failed to save ISP configuration")
                 return;
             }
-            if (!response.ok) {
-                console.log("Server Error");
-                return;
-            }
+            // if (!response.ok) {
+            //     console.log("Server Error");
+            //     set_msg("Server Error");
+            //     return;
+            // }
 
 
 
@@ -147,13 +152,18 @@ export const Isp = () => {
 
             if(!res.Flag){
                 console.log("Flag is not set")
-                // return;
+                return;
             }
+            console.log("in the ispppp")
+
+            set_msg("Saved Successfully")
 
             set_apn("");
             set_sim("");
             set_username("");
             set_password("");
+
+            await on_start();
         }
         catch(err){
             console.log(err.message);
@@ -197,9 +207,13 @@ export const Isp = () => {
                     set_password(e.target.value);
                 }} /></div>
             </div>
+            
 
 
             <button className='flex justify-center w-full mt-2.5 py-3 rounded-3xl bg-[#f5a623] text-[#141414] text-[15px] font-semibold cursor-pointer transition-colors duration-150 hover:bg-[#e0961a] active:bg-[#c8830f]'>Submit</button>
+            
+            {msg && <div className='text-[13px] text-[#b3874a] uppercase text-center'>{msg}</div>}
+        
         </form>
 
         

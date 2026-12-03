@@ -64,6 +64,7 @@ const Remote_Server = () => {
             set_solution_type(res.Data.solution_type);
             set_client_id(res.Data.client_id);
             set_username(res.Data.username);
+            set_password(res.Data.password);
 
             // The device returns the password masked ("******"), never the real one.
             // Do NOT put it in the field, or the mask would be saved as the password.
@@ -129,10 +130,10 @@ const Remote_Server = () => {
                 set_msg("Failed to save remote server configuration");
                 return;
             }
-            if (!response.ok) {
-                set_msg("Server Error");
-                return;
-            }
+            // if (!response.ok) {
+            //     set_msg("Server Error");
+            //     return;
+            // }
 
             
             const contentType = response.headers.get("content-type");
@@ -147,9 +148,11 @@ const Remote_Server = () => {
             set_msg("Remote server configuration saved");
 
             // clear only the secret, keep the rest visible
-            set_password("");
+            // set_password("");
+            await on_start();
         }
         catch (err) {
+            console.log("Error");
             console.log(err.message);
             set_msg("Connection to the device lost");
         }

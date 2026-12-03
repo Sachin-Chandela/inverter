@@ -9,6 +9,7 @@ const Wifi = () => {
 
     const [username,set_username]=useState("");
     const [user_pass,set_user_pass]=useState("");
+    const [msg,set_msg]=useState("");
 
 
     const navigate=useNavigate();
@@ -25,6 +26,7 @@ const Wifi = () => {
 
         if(!isValid){
             console.log("fill all the details first");
+            set_msg("fill all the details first")
             return;
         }
 
@@ -52,43 +54,52 @@ const Wifi = () => {
                     "Authorization":`Bearer ${token}`
                 },
                 body:JSON.stringify({
-                    Flag:true,
-                    Message:"success",
-                    Data:{
-                        wifi_ssid:ssid,
-                        wifi_password:wifi_pass,
-                        device_username:username,
-                        device_password:user_pass,
-                    }
+                    
+                   
+                    wifi_ssid:ssid,
+                    wifi_password:wifi_pass,
+                    device_username:username,
+                    device_password:user_pass,
+                    
                 })
             })
             // console.log("h");
 
             if(response.status===401){
                 console.log("Authentication failed");
+                set_msg("Authentication failed")
                 return;
             }
             if(response.status===404){
                 console.log("Required parameters not provided");
+                set_msg("Required parameters not provided")
                 return;
             }
             if(response.status===422){
                 console.log("SSID or password invalid");
+                set_msg("SSID or password invalid")
                 return;
             }
             console.log("h");
             if(response.status===500){
                 console.log("Failed to save configuration");
+                set_msg("Failed to save configuration");
+
+                
                 return;
             }
             if(!response.ok){
                 console.log("Response not Ok");
+                set_msg("Response not Ok")
                 return;
             }
 
 
-            const res=response.json();
+            const res=await response.json();
+            // console.log(res);
+            // console.log(res.Flag);
             if(res.Flag){
+                set_msg("Updated");
                 console.log("Success");
                 return;
             }
@@ -137,7 +148,9 @@ const Wifi = () => {
 
 
             <button className='flex justify-center w-full mt-2.5 py-3 rounded-3xl bg-[#f5a623] text-[#141414] text-[15px] font-semibold cursor-pointer transition-colors duration-150 hover:bg-[#e0961a] active:bg-[#c8830f]'>Submit</button>
+                {msg && <div className='text-[13px] text-[#b3874a] uppercase text-center'>{msg}</div>}
         </form>
+
     </div>
   )
 }
